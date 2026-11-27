@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: careerpilot-api
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        value: sqlite:///./careerpilot.db
+      - key: CORS_ORIGINS
+        value: https://your-careerpilot.vercel.app,http://localhost:5173
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: 10080
+    healthCheckPath: /api/health
